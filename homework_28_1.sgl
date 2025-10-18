@@ -1,0 +1,31 @@
+-- 1. Знайти власників у яких у імені є послідовність букв "am"
+SELECT *
+FROM users
+WHERE name LIKE '%am%';
+
+-- 2. Знайти найбільшу витрату серед Audi
+SELECT MAX(amount) AS max_expense
+FROM expenses
+JOIN cars ON expenses.car_id = cars.id
+WHERE cars.brand = 'Audi';
+
+-- 3. Знайти кількість моделей у брендів AUDI та BMW
+SELECT brand_id AS car_id,
+       COUNT(model) AS count_models
+FROM cars
+WHERE brand IN ('Audi', 'BMW')
+GROUP BY brand_id;
+
+-- 4. Знайти кількість власників за марками та моделями авто
+SELECT cars.model AS car_model,
+       cars.brand AS car_brand,
+       COUNT(DISTINCT users.id) AS user_count
+FROM users
+JOIN user_cars ON users.id = user_cars.user_id
+JOIN cars ON cars.id = user_cars.car_id
+GROUP BY cars.model, cars.brand;
+
+-- 5. Знайти імена юзерів, у яких є машини
+SELECT DISTINCT users.name
+FROM users
+JOIN user_cars ON users.id = user_cars.user_id;
